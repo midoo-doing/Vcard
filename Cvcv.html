@@ -1,0 +1,874 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+ 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="theme-color" content="#0B0B0F"> 
+    <title>Digital Business Card</title> 
+    <meta name="description" content="Connect with me through my digital business card. 
+View my work and social links."> 
+    <!-- Open Graph --> 
+    <meta property="og:title" content="My Digital Business Card"> 
+    <meta property="og:description" 
+        content="Connect with me through my digital business card. View my work and social 
+links."> 
+    <meta property="og:type" content="website"> 
+    <style> 
+
+        /* 
+=========================================================================
+= 
+CSS RESET & VARIABLES 
+=========================================================================
+= */ 
+        :root { 
+            --bg-primary: #0B0B0F; 
+            --bg-secondary: #161B22; 
+            --accent: #00E5FF; 
+            --accent-rgb: 0, 229, 255; 
+            --accent-secondary: #7C3AED; 
+            --accent-secondary-rgb: 124, 58, 237; 
+            --text-white: #FFFFFF; 
+            --text-muted: #8B949E; 
+            --glass-bg: rgba(22, 27, 34, 0.4); 
+            --glass-border: rgba(255, 255, 255, 0.08); 
+            --font-family: sans-serif; 
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+        } 
+ 
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        } 
+ 
+
+        html { 
+            scroll-behavior: smooth; 
+            font-size: 16px; 
+        } 
+ 
+        body { 
+            background-color: var(--bg-primary); 
+            color: var(--text-white); 
+            font-family: var(--font-family); 
+            overflow-x: hidden; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            position: relative; 
+        } 
+ 
+        /* Focus styling for accessibility */ 
+        *:focus-visible { 
+            outline: 2px solid var(--accent); 
+            outline-offset: 4px; 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+THEME EFFECTS (Background, Particles & Shapes) 
+
+=========================================================================
+= */ 
+        #ambient-canvas { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -2; 
+            pointer-events: none; 
+        } 
+ 
+        .ambient-glows { 
+            position: fixed; 
+            width: 100%; 
+            height: 100%; 
+            top: 0; 
+            left: 0; 
+            z-index: -1; 
+            pointer-events: none; 
+            overflow: hidden; 
+        } 
+ 
+        .glow-shape { 
+            position: absolute; 
+            border-radius: 50%; 
+
+            filter: blur(140px); 
+            opacity: 0.15; 
+            animation: float-glow 20s infinite ease-in-out alternate; 
+        } 
+ 
+        .glow-1 { 
+            width: 500px; 
+            height: 500px; 
+            background: var(--accent); 
+            top: -10%; 
+            left: -10%; 
+            animation-delay: 0s; 
+        } 
+ 
+        .glow-2 { 
+            width: 600px; 
+            height: 600px; 
+            background: var(--accent-secondary); 
+            bottom: -15%; 
+            right: -10%; 
+            animation-delay: -5s; 
+        } 
+ 
+        @keyframes float-glow { 
+            0% { 
+                transform: translate(0, 0) scale(1); 
+
+            } 
+ 
+            100% { 
+                transform: translate(80px, 50px) scale(1.15); 
+            } 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+CONTAINER & GRID LAYOUT 
+=========================================================================
+= */ 
+        .card-container { 
+            width: 100%; 
+            max-width: 680px; 
+            padding: 40px 20px 100px 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 32px; 
+            z-index: 10; 
+        } 
+ 
+        section { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+
+            border: 1px solid var(--glass-border); 
+            border-radius: 24px; 
+            padding: 30px; 
+            transition: var(--transition-smooth); 
+            position: relative; 
+            overflow: hidden; 
+        } 
+ 
+        section::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            height: 1px; 
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), 
+transparent); 
+        } 
+ 
+        section:hover { 
+            border-color: rgba(0, 229, 255, 0.2); 
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.03); 
+        } 
+ 
+        h2 { 
+            font-size: 1.4rem; 
+
+            font-weight: 700; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            letter-spacing: -0.02em; 
+        } 
+ 
+        h2 i { 
+            color: var(--accent); 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+HERO SECTION 
+=========================================================================
+= */ 
+        .hero-section { 
+            text-align: center; 
+            padding: 40px 30px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+ 
+        .status-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            background: rgba(0, 229, 255, 0.1); 
+            border: 1px solid rgba(0, 229, 255, 0.2); 
+            color: var(--accent); 
+
+            padding: 6px 14px; 
+            border-radius: 100px; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            margin-bottom: 16px; 
+            letter-spacing: 0.03em; 
+        } 
+ 
+        .status-dot { 
+            width: 8px; 
+            height: 8px; 
+            background-color: var(--accent); 
+            border-radius: 50%; 
+            box-shadow: 0 0 10px var(--accent); 
+            animation: pulse-dot 2s infinite; 
+        } 
+ 
+        @keyframes pulse-dot { 
+            0% { 
+                transform: scale(0.9); 
+                opacity: 0.6; 
+            } 
+ 
+            50% { 
+                transform: scale(1.15); 
+                opacity: 1; 
+
+            } 
+ 
+            100% { 
+                transform: scale(0.9); 
+                opacity: 0.6; 
+            } 
+        } 
+ 
+        .profile-name { 
+            font-size: 2rem; 
+            font-weight: 800; 
+            margin-bottom: 8px; 
+            letter-spacing: -0.03em; 
+            background: linear-gradient(135deg, var(--text-white) 30%, #a5b4fc 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        } 
+ 
+        .profile-title { 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            color: var(--accent); 
+            margin-bottom: 16px; 
+            letter-spacing: -0.01em; 
+        } 
+ 
+
+        .profile-bio { 
+            color: var(--text-muted); 
+            font-size: 0.95rem; 
+            line-height: 1.6; 
+            max-width: 480px; 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+CONTACT CARDS GRID 
+=========================================================================
+= */ 
+        .contact-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 16px; 
+        } 
+ 
+        @media (max-width: 480px) { 
+            .contact-grid { 
+                grid-template-columns: 1fr; 
+            } 
+        } 
+ 
+        .contact-card { 
+            background: rgba(22, 27, 34, 0.4); 
+
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 18px; 
+            padding: 16px 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+            cursor: pointer; 
+            text-decoration: none; 
+            color: var(--text-white); 
+            transition: var(--transition-smooth); 
+            position: relative; 
+            overflow: hidden; 
+        } 
+ 
+        .contact-card::after { 
+            content: ''; 
+            position: absolute; 
+            inset: 0; 
+            background: radial-gradient(circle 80px at var(--x, 0px) var(--y, 0px), rgba(var(--accent-
+rgb), 0.15), transparent 80%); 
+            opacity: 0; 
+            transition: opacity 0.3s; 
+            pointer-events: none; 
+        } 
+ 
+        .contact-card:hover::after { 
+
+            opacity: 1; 
+        } 
+ 
+        .contact-card:hover { 
+            transform: translateY(-4px) scale(1.02); 
+            border-color: rgba(var(--accent-rgb), 0.3); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(var(--accent-rgb), 0.1); 
+        } 
+ 
+        .card-icon { 
+            width: 46px; 
+            height: 46px; 
+            border-radius: 12px; 
+            background: rgba(255, 255, 255, 0.03); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.35rem; 
+            color: var(--text-white); 
+            transition: var(--transition-smooth); 
+            flex-shrink: 0; 
+        } 
+ 
+        .contact-card:hover .card-icon { 
+            background: var(--accent); 
+            color: var(--bg-primary); 
+
+            box-shadow: 0 0 15px var(--accent); 
+        } 
+ 
+        .card-info { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 2px; 
+            overflow: hidden; 
+        } 
+ 
+        .card-name { 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+        } 
+ 
+        .card-desc { 
+            font-size: 0.75rem; 
+            color: var(--text-muted); 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+        } 
+ 
+        /* Quick action primary row */ 
+        .hero-actions { 
+            display: flex; 
+
+            width: 100%; 
+            gap: 12px; 
+            margin-top: 28px; 
+        } 
+ 
+        .action-btn { 
+            flex: 1; 
+            padding: 14px; 
+            border-radius: 14px; 
+            border: 1px solid var(--glass-border); 
+            background: rgba(255, 255, 255, 0.03); 
+            color: var(--text-white); 
+            font-family: var(--font-family); 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            transition: var(--transition-smooth); 
+            text-decoration: none; 
+            position: relative; 
+            overflow: hidden; 
+        } 
+ 
+
+        .action-btn-primary { 
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); 
+            border: none; 
+            color: var(--bg-primary); 
+        } 
+ 
+        .action-btn-primary:hover { 
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); 
+            transform: translateY(-2px); 
+        } 
+ 
+        .action-btn-secondary:hover { 
+            background: rgba(255, 255, 255, 0.08); 
+            border-color: rgba(255, 255, 255, 0.15); 
+            transform: translateY(-2px); 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+SCROLL TO TOP BUTTON 
+=========================================================================
+= */ 
+        #scroll-btn { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%; 
+            background: rgba(22, 27, 34, 0.8); 
+            border: 1px solid var(--glass-border); 
+            color: var(--text-white); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            z-index: 99; 
+            opacity: 0; 
+            visibility: hidden; 
+            transform: translateY(20px); 
+            transition: var(--transition-smooth); 
+            backdrop-filter: blur(10px); 
+        } 
+ 
+        #scroll-btn.show { 
+            opacity: 1; 
+            visibility: visible; 
+            transform: translateY(0); 
+        } 
+ 
+        #scroll-btn:hover { 
+            background: var(--accent); 
+
+            color: var(--bg-primary); 
+            box-shadow: 0 0 15px var(--accent); 
+            transform: translateY(-3px); 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+TOAST NOTIFICATION SYSTEM 
+=========================================================================
+= */ 
+        .toast-container { 
+            position: fixed; 
+            bottom: 30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            z-index: 1000; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            pointer-events: none; 
+        } 
+ 
+        .toast { 
+            background: rgba(12, 12, 18, 0.9); 
+            border: 1px solid var(--accent); 
+            color: var(--text-white); 
+
+            padding: 14px 24px; 
+            border-radius: 100px; 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15); 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            animation: slide-up-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+            pointer-events: auto; 
+        } 
+ 
+        @keyframes slide-up-fade { 
+            from { 
+                transform: translateY(30px); 
+                opacity: 0; 
+            } 
+ 
+            to { 
+                transform: translateY(0); 
+                opacity: 1; 
+            } 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+
+RIPPLE EFFECT 
+=========================================================================
+= */ 
+        .ripple { 
+            position: absolute; 
+            border-radius: 50%; 
+            transform: scale(0); 
+            animation: ripple-anim 0.6s linear; 
+            background-color: rgba(255, 255, 255, 0.25); 
+            pointer-events: none; 
+        } 
+ 
+        @keyframes ripple-anim { 
+            to { 
+                transform: scale(4); 
+                opacity: 0; 
+            } 
+        } 
+ 
+        /* 
+=========================================================================
+= 
+FOOTER 
+=========================================================================
+= */ 
+        footer { 
+            width: 100%; 
+
+            padding: 40px 20px; 
+            text-align: center; 
+            font-size: 0.8rem; 
+            color: var(--text-muted); 
+            border-top: 1px solid var(--glass-border); 
+            background: rgba(11, 11, 15, 0.8); 
+            backdrop-filter: blur(20px); 
+            margin-top: auto; 
+            z-index: 10; 
+        } 
+ 
+        footer span { 
+            color: #EF4444; 
+            animation: heart-beat 1.5s infinite alternate; 
+            display: inline-block; 
+        } 
+ 
+        @keyframes heart-beat { 
+            0% { 
+                transform: scale(1); 
+            } 
+ 
+            100% { 
+                transform: scale(1.15); 
+            } 
+        } 
+
+ 
+        /* 
+=========================================================================
+= 
+CARD REVEAL ANIMATIONS 
+=========================================================================
+= */ 
+        [data-reveal] { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 
+1, 0.3, 1); 
+        } 
+ 
+        [data-reveal].revealed { 
+            opacity: 1; 
+            transform: translateY(0); 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+    <!-- Ambient background elements --> 
+    <canvas id="ambient-canvas"></canvas> 
+    <div class="ambient-glows"> 
+        <div class="glow-shape glow-1"></div> 
+        <div class="glow-shape glow-2"></div> 
+
+    </div> 
+    <!-- Main Container --> 
+    <main class="card-container"> 
+        <!-- Hero Section --> 
+        <section class="hero-section" data-reveal> 
+            <!-- <div class="status-badge"> 
+                <span class="status-dot"></span> 
+                <span>Available for Work</span> 
+            </div> --> 
+            <h1 class="profile-name" id="profile-name"></h1> 
+            <p class="profile-title" id="profile-title"></p> 
+            <p class="profile-bio" id="profile-bio"></p> 
+            <div class="hero-actions"> 
+                <!-- <button class="action-btn action-btn-primary" id="btn-copy"> 
+                    <i class="fa-regular fa-copy"></i> Copy Email 
+                </button> 
+                <button class="action-btn action-btn-secondary" id="btn-share"> 
+                    <i class="fa-solid fa-share-nodes"></i> Share Card 
+                </button> --> 
+            </div> 
+
+        </section> 
+        <!-- Contact Cards Grid --> 
+        <section id="links-section" data-reveal> 
+            <h2><i class="fa-solid fa-link"></i> Professional Networks</h2> 
+            <div class="contact-grid" id="contact-grid"> 
+                <!-- Contact cards populated dynamically by JavaScript --> 
+            </div> 
+        </section> 
+    </main> 
+    <!-- Scroll To Top Button --> 
+    <button id="scroll-btn" aria-label="Scroll to top"> 
+        <i class="fa-solid fa-arrow-up"></i> 
+    </button> 
+    <!-- Toast Notification Container --> 
+    <div class="toast-container" id="toast-container"></div> 
+    <!-- Footer --> 
+    <footer> 
+        <p>Designed with <span>Midoo</span> | © <span id="current-year"></span> All 
+Rights Reserved.</p> 
+    </footer> 
+    <!-- 
+=========================================================================
+= 
+JAVASCRIPT SYSTEM 
+=========================================================================
+= --> 
+    <script> 
+
+        /* 
+=========================================================================
+= 
+        1. USER PROFILE CONFIGURATION 
+        
+=========================================================================
+= */ 
+        const profile = { 
+            name: "Midoo", 
+            // Your Updated Socials & Communication links 
+            whatsapp: "https://api.whatsapp.com/send/?phone=201202756166&text&type=phone_number&app_absent=0", 
+            telegram: "https://t.me/Error_404_7", 
+            instagram: "https://www.instagram.com/itz._.midoo?igsh=MWRlM3NhYnp4YXNidw==", 
+            facebook: "https://www.facebook.com/share/1BjoxdBn6M/", 
+            linkedin: "https://www.linkedin.com/in/mohamed-ali-aa6389366?utm_source=share_via&utm_content=profile&utm_medium=member_android", 
+            snapchat: "https://www.snapchat.com/add/midoo.ali2006?share_id=eXlAr9otDb0&locale=en-US", 
+            tiktok: "https://www.tiktok.com/@midoo_doing?_r=1&_t=ZS-97yTChh1aZr", 
+            // Core Actions 
+
+            // email: "you@example.com" 
+        }; 
+        /* 
+=========================================================================
+= 
+        2. INITIALIZATION & DATA RENDERING 
+        
+=========================================================================
+= */ 
+        document.addEventListener("DOMContentLoaded", () => { 
+            renderProfileData(); 
+            generateContactCards(); 
+            initScrollTop(); 
+            initCardReveals(); 
+            initAmbientCanvas(); 
+            initMouseGlowEffect(); 
+            initRipples(); 
+        }); 
+        function renderProfileData() {
+document.getElementById('profile-name').textContent = profile.name; 
+            document.getElementById('profile-title').textContent = profile.title; 
+            document.getElementById('profile-bio').textContent = profile.bio; 
+            document.getElementById('current-year').textContent = new Date().getFullYear(); 
+        } 
+
+        /* 
+=========================================================================
+= 
+        3. GENERATING CONTACT CARDS DYNAMICALLY 
+        
+=========================================================================
+= */ 
+        const platformMetadata = { 
+            whatsapp: { name: "WhatsApp", icon: "fa-brands fa-whatsapp", color: "#25D366", 
+desc: "Direct Instant Message" }, 
+            telegram: { name: "Telegram", icon: "fa-brands fa-telegram", color: "#24A1DE", desc: 
+"Private Secured Chat" }, 
+            instagram: { name: "Instagram", icon: "fa-brands fa-instagram", color: "#E1306C", 
+desc: "Lifestyle & Visuals" }, 
+            facebook: { name: "Facebook", icon: "fa-brands fa-facebook-f", color: "#1877F2", 
+desc: "Social Network Connection" }, 
+            linkedin: { name: "LinkedIn", icon: "fa-brands fa-linkedin-in", color: "#0A66C2", desc: 
+"Professional Career Hub" }, 
+            snapchat: { name: "Snapchat", icon: "fa-brands fa-snapchat", color: "#FFFC00", desc: 
+"Quick Snap Moments" }, 
+            tiktok: { name: "TikTok", icon: "fa-brands fa-tiktok", color: "#FE2C55", desc: "Short Videos Hub" } 
+        }; 
+        function generateContactCards() { 
+            const grid = document.getElementById('contact-grid'); 
+            grid.innerHTML = ""; 
+            Object.keys(platformMetadata).forEach(key => { 
+                if (profile[key] && profile[key].trim() !== "") { 
+                    const meta = platformMetadata[key]; 
+
+                    const card = document.createElement('a'); 
+                    card.href = profile[key]; 
+                    card.target = "_blank"; 
+                    card.rel = "noopener noreferrer"; 
+                    card.className = "contact-card"; 
+                    card.setAttribute('aria-label', `Visit ${meta.name}`); 
+                    card.innerHTML = `<div class="card-icon" style="border: 1px solid rgba(255, 255, 255, 0.05)"> <i class="${meta.icon}"></i> </div> <div class="card-info"> <span class="card-name">${meta.name}</span> <span class="card-desc">${meta.desc}</span> </div>`; 
+                    grid.appendChild(card); 
+                } 
+            }); 
+        }
+        /* 
+=========================================================================
+= 
+        5. ACCESSIBILITY, RIPPLES & SCROLL ACTIONS 
+        
+=========================================================================
+= */ 
+        function initScrollTop() { 
+            const btn = document.getElementById('scroll-btn'); 
+            window.addEventListener('scroll', () => { 
+                if (window.scrollY > 400) { 
+                    btn.classList.add('show'); 
+                } else { 
+                    btn.classList.remove('show'); 
+                } 
+            }); 
+            btn.addEventListener('click', () => { 
+                window.scrollTo({ top: 0, behavior: 'smooth' }); 
+            }); 
+        } 
+        function initRipples() { 
+            document.addEventListener('click', function (e) { 
+                const targetButton = e.target.closest('.action-btn, .contact-card'); 
+                if (targetButton) { 
+                    let rect = targetButton.getBoundingClientRect(); 
+                    let x = e.clientX - rect.left; 
+                    let y = e.clientY - rect.top; 
+
+                    let ripple = document.createElement('span'); 
+                    ripple.className = 'ripple'; 
+                    ripple.style.left = `${x}px`; 
+                    ripple.style.top = `${y}px`; 
+                    targetButton.appendChild(ripple); 
+                    setTimeout(() => ripple.remove(), 600); 
+                } 
+            }); 
+        } 
+        /* 
+=========================================================================
+= 
+        6. INTERSECTION OBSERVER FOR REVEALING CARDS 
+        
+=========================================================================
+= */ 
+        function initCardReveals() { 
+            const elements = document.querySelectorAll('[data-reveal]'); 
+            const observer = new IntersectionObserver((entries) => { 
+                entries.forEach(entry => { 
+                    if (entry.isIntersecting) { 
+                        entry.target.classList.add('revealed'); 
+                    } 
+                }); 
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }); 
+            elements.forEach(el => observer.observe(el)); 
+        } 
+
+        /* 
+=========================================================================
+= 
+        7. LIGHTWEIGHT AMBIENT BACKGROUND PARTICLES 
+        
+=========================================================================
+= */ 
+        function initAmbientCanvas() { 
+            const canvas = document.getElementById('ambient-canvas'); 
+            const ctx = canvas.getContext('2d'); 
+            let particles = []; 
+            const particleCount = 25; 
+            function resize() { 
+                canvas.width = window.innerWidth; 
+                canvas.height = window.innerHeight; 
+            } 
+            window.addEventListener('resize', resize); 
+            resize(); 
+            class Particle { 
+                constructor() { 
+                    this.reset(); 
+                } 
+                reset() { 
+                    this.x = Math.random() * canvas.width; 
+                    this.y = Math.random() * canvas.height; 
+                    this.size = Math.random() * 2.5 + 0.5; 
+                    this.speedX = (Math.random() - 0.5) * 0.15; 
+
+                    this.speedY = (Math.random() - 0.5) * 0.15; 
+                    this.alpha = Math.random() * 0.5 + 0.1; 
+                } 
+                update() { 
+                    this.x += this.speedX; 
+                    this.y += this.speedY; 
+                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) { 
+                        this.reset(); 
+                    } 
+                } 
+                draw() { 
+                    ctx.beginPath(); 
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); 
+                    ctx.fillStyle = `rgba(0, 229, 255, ${this.alpha})`; 
+                    ctx.fill(); 
+                } 
+            } 
+            for (let i = 0; i < particleCount; i++) { 
+                particles.push(new Particle()); 
+            } 
+            function animate() { 
+                ctx.clearRect(0, 0, canvas.width, canvas.height); 
+                particles.forEach(p => { 
+                    p.update(); 
+                    p.draw(); 
+                }); 
+
+                requestAnimationFrame(animate); 
+            } 
+            animate(); 
+        } 
+        /* 
+=========================================================================
+= 
+        8. MOUSE GLOW PARADIGM FOR CONTACT CARDS 
+        
+=========================================================================
+= */ 
+        function initMouseGlowEffect() { 
+            const grid = document.getElementById('contact-grid'); 
+            grid.addEventListener('mousemove', (e) => { 
+                const cards = grid.querySelectorAll('.contact-card'); 
+                cards.forEach(card => { 
+                    const rect = card.getBoundingClientRect(); 
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top; 
+                    card.style.setProperty('--x', `${x}px`); 
+                    card.style.setProperty('--y', `${y}px`); 
+                }); 
+            }); 
+        } 
+    </script> 
+</body> 
+ 
+
+</html> 
